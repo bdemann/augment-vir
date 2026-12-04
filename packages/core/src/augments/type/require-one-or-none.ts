@@ -2,7 +2,17 @@ import {type If, type IfNotAnyOrNever} from './conditional-type.js';
 import {type RequireExactlyOne} from './require-keys.js';
 import {type IsAny, type IsNever} from './type-checks.js';
 
-type RequireNone<KeysType extends PropertyKey> = Partial<Record<KeysType, never>>;
+/**
+ * Create a type that forbids all of the given keys.
+ *
+ * Copied from the internal `RequireNone` type in `type-fest` v5.6 so that this package's public
+ * types do not depend on `type-fest` (see the note in `type-checks.ts`).
+ *
+ * @category Object
+ * @category Package : @augment-vir/common
+ * @package [`@augment-vir/common`](https://www.npmjs.com/package/@augment-vir/common)
+ */
+export type RequireNone<KeysType extends PropertyKey> = Partial<Record<KeysType, never>>;
 
 type RequireOneOrNoneHelper<ObjectType, KeysType extends keyof ObjectType> = (
     | RequireExactlyOne<ObjectType, KeysType>
